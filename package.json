@@ -1,0 +1,34 @@
+{
+  "name": "restful-api-assignment",
+  "version": "1.0.0",
+  "description": "Scalable REST API with authentication, RBAC, CRUD, and a basic frontend UI.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed:admin": "node src/scripts/seedAdmin.js"
+  },
+  "keywords": [
+    "express",
+    "jwt",
+    "rbac",
+    "swagger",
+    "sequelize"
+  ],
+  "author": "",
+  "license": "MIT"
+  ,
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-validator": "^7.3.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "sanitize-html": "^2.17.0",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

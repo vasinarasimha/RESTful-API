@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | REST API Assignment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="admin">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-mark" href="/">REST API Demo</a>
+        <nav class="nav-links">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/tasks">Tasks</a>
+          <a href="/task-form">New Task</a>
+          <a href="/admin">Admin</a>
+          <button type="button" class="ghost" data-action="logout">Logout</button>
+        </nav>
+      </header>
+
+      <main class="single-column">
+        <section class="hero compact">
+          <p class="eyebrow">Step 6</p>
+          <h1>Admin-only endpoint.</h1>
+          <p class="hero-copy">
+            This page keeps privileged checks separate from the regular user workflow.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Users Endpoint</h2>
+            <p>Works only when the signed-in user has the `admin` role.</p>
+          </div>
+          <div class="toolbar">
+            <button id="loadUsersBtn" type="button">Load Users</button>
+          </div>
+          <pre id="usersOutput" class="code-block">[]</pre>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

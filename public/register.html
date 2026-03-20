@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | REST API Assignment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="register">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-mark" href="/">REST API Demo</a>
+        <nav class="nav-links">
+          <a href="/login">Login</a>
+          <a href="/dashboard" data-auth-only class="hidden">Dashboard</a>
+        </nav>
+      </header>
+
+      <main class="single-column">
+        <section class="hero compact">
+          <p class="eyebrow">Step 1</p>
+          <h1>Create your account.</h1>
+          <p class="hero-copy">
+            Register on a dedicated page, then we’ll take you straight into the protected flow.
+          </p>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <h2>Register</h2>
+            <p>Provide a name, email, and password to create a new account.</p>
+          </div>
+          <form id="registerForm" class="stack">
+            <input type="text" name="name" placeholder="Full name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Register and Continue</button>
+          </form>
+          <p class="inline-link">
+            Already have an account? <a href="/login">Go to login</a>
+          </p>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

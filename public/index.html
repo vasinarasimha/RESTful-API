@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REST API Assignment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-mark" href="/">REST API Demo</a>
+        <nav class="nav-links">
+          <a href="/register">Register</a>
+          <a href="/login">Login</a>
+          <a href="/dashboard" data-auth-only class="hidden">Dashboard</a>
+          <button type="button" class="ghost hidden" data-action="logout" data-auth-only>
+            Logout
+          </button>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Backend Developer Assignment</p>
+        <h1>Move through the product in real user steps.</h1>
+        <p class="hero-copy">
+          The frontend is now split into separate pages so registration, login,
+          profile access, task management, and admin checks each happen on their
+          own screen.
+        </p>
+        <div class="hero-actions">
+          <a href="/register" data-guest-only>Start with Registration</a>
+          <a href="/dashboard" data-auth-only class="hidden">Continue to Dashboard</a>
+          <a href="/api-docs" target="_blank" rel="noreferrer">Open Swagger</a>
+          <button id="seedAdminHint" type="button" class="ghost">Admin Setup Hint</button>
+        </div>
+      </section>
+
+      <main class="stack-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Current Session</h2>
+            <p>Quick visibility into who is signed in before you move to the next step.</p>
+          </div>
+          <div class="meta-grid">
+            <div>
+              <span class="meta-label">Status</span>
+              <strong data-auth-status>Logged out</strong>
+            </div>
+            <div>
+              <span class="meta-label">Current User</span>
+              <strong data-current-user>-</strong>
+            </div>
+            <div>
+              <span class="meta-label">Role</span>
+              <strong data-current-role>-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>User Journey</h2>
+            <p>Each part of the flow now has its own page.</p>
+          </div>
+          <div class="step-grid">
+            <a class="step-card" href="/register">
+              <span class="step-number">01</span>
+              <h3>Create an account</h3>
+              <p>Register as a new user and store the returned JWT in local storage.</p>
+            </a>
+            <a class="step-card" href="/login">
+              <span class="step-number">02</span>
+              <h3>Sign in</h3>
+              <p>Authenticate with existing credentials and enter the protected area.</p>
+            </a>
+            <a class="step-card" href="/dashboard">
+              <span class="step-number">03</span>
+              <h3>View profile</h3>
+              <p>Load the current authenticated user and confirm the role in use.</p>
+            </a>
+            <a class="step-card" href="/tasks">
+              <span class="step-number">04</span>
+              <h3>Manage tasks</h3>
+              <p>Review tasks, create new ones, edit existing records, and delete items.</p>
+            </a>
+            <a class="step-card" href="/task-form">
+              <span class="step-number">05</span>
+              <h3>Create or edit</h3>
+              <p>Use a dedicated task page instead of mixing form actions into the list.</p>
+            </a>
+            <a class="step-card" href="/admin">
+              <span class="step-number">06</span>
+              <h3>Check admin access</h3>
+              <p>Call the admin-only endpoint from its own page when using an admin account.</p>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

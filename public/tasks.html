@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasks | REST API Assignment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="tasks">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-mark" href="/">REST API Demo</a>
+        <nav class="nav-links">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/tasks">Tasks</a>
+          <a href="/task-form">New Task</a>
+          <a href="/admin">Admin</a>
+          <button type="button" class="ghost" data-action="logout">Logout</button>
+        </nav>
+      </header>
+
+      <section class="hero compact">
+        <p class="eyebrow">Step 4</p>
+        <h1>Browse and manage tasks.</h1>
+        <p class="hero-copy">
+          Listing tasks is now its own page, which keeps review and editing actions separate.
+        </p>
+      </section>
+
+      <main class="stack-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Task List</h2>
+            <p>Refresh the latest data or jump to the dedicated task form screen.</p>
+          </div>
+          <div class="toolbar">
+            <button id="refreshTasksBtn" type="button">Refresh</button>
+            <a href="/task-form">Create Task</a>
+          </div>
+          <div id="tasksList" class="task-list empty-state">Loading tasks...</div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

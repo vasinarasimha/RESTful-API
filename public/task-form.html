@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Form | REST API Assignment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="task-form">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-mark" href="/">REST API Demo</a>
+        <nav class="nav-links">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/tasks">Tasks</a>
+          <a href="/task-form">New Task</a>
+          <a href="/admin">Admin</a>
+          <button type="button" class="ghost" data-action="logout">Logout</button>
+        </nav>
+      </header>
+
+      <main class="single-column">
+        <section class="hero compact">
+          <p class="eyebrow">Step 5</p>
+          <h1 id="taskFormTitle">Create Task</h1>
+          <p id="taskFormIntro" class="hero-copy">
+            Use this page to create a new task without mixing form controls into the list view.
+          </p>
+        </section>
+
+        <section class="panel form-panel">
+          <form id="taskForm" class="stack">
+            <input type="hidden" name="id" />
+            <input type="text" name="title" placeholder="Task title" required />
+            <textarea name="description" rows="5" placeholder="Task description"></textarea>
+            <select name="status">
+              <option value="todo">Todo</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+            <div class="toolbar">
+              <button type="submit">Save Task</button>
+              <button id="cancelEditBtn" type="button" class="ghost hidden">Cancel Edit</button>
+              <a class="ghost" href="/tasks">Back to Tasks</a>
+            </div>
+          </form>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

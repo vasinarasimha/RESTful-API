@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | REST API Assignment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-mark" href="/">REST API Demo</a>
+        <nav class="nav-links">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/tasks">Tasks</a>
+          <a href="/task-form">New Task</a>
+          <a href="/admin">Admin</a>
+          <button type="button" class="ghost" data-action="logout">Logout</button>
+        </nav>
+      </header>
+
+      <section class="hero compact">
+        <p class="eyebrow">Step 3</p>
+        <h1>Protected dashboard.</h1>
+        <p class="hero-copy">
+          Confirm the active session, load the user profile, and move to the next screen when ready.
+        </p>
+      </section>
+
+      <main class="stack-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Session Snapshot</h2>
+            <p>JWT-backed state pulled from local storage.</p>
+          </div>
+          <div class="meta-grid">
+            <div>
+              <span class="meta-label">Status</span>
+              <strong data-auth-status>Authenticated</strong>
+            </div>
+            <div>
+              <span class="meta-label">Current User</span>
+              <strong data-current-user>-</strong>
+            </div>
+            <div>
+              <span class="meta-label">Role</span>
+              <strong data-current-role>-</strong>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button id="loadProfileBtn" type="button">Load Profile</button>
+            <a class="ghost" href="/tasks">Open Tasks</a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Profile Output</h2>
+            <p>Useful for showing the authenticated `/auth/me` response on its own step.</p>
+          </div>
+          <pre id="profileOutput" class="code-block">Click "Load Profile" to fetch your current user.</pre>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
